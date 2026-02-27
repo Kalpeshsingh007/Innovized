@@ -1,4 +1,3 @@
-import React from "react"
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
@@ -8,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Services | Web Development, SEO & IT Support',
-  description: 'Professional digital marketing agency specializing in website development, Google Ads, local SEO, IT support, and ERP solutions for SMEs.',
+  title: 'Innovized Services - Digital Growth Solutions',
+  description: 'Professional web development, digital marketing, and IT solutions for startups and small businesses. Transform your business online with Innovized Services.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -36,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>

@@ -1,102 +1,90 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import Image from 'next/image';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import Image from 'next/image'
 
-export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export function Header() {
+  const [isOpen, setIsOpen] = useState(false)
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Process', href: '#process' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id)
+    element?.scrollIntoView({ behavior: 'smooth' })
+    setIsOpen(false)
+  }
 
   return (
-    <header className="fixed top-0 w-full bg-background/90 backdrop-blur-xl border-b border-white/10 z-50 shadow-lg shadow-primary/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-14 sm:h-16">
+    <header className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-border/50 shadow-lg">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <Image
-              src="/corevized-logo.png"
-              alt="Innovized Logo"
-              width={50}
-              height={50}
-              className="h-8 sm:h-10 w-auto"
-            />
-            <span className="font-bold text-lg sm:text-xl text-foreground hidden sm:block">
-              Innovized
-            </span>
+          <div className="flex-shrink-0">
+            <a href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <div className="relative w-12 h-12 md:w-16 md:h-16 flex-shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="Innovized Services Logo"
+                  fill
+                  sizes="(max-width: 768px) 48px, 64px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col leading-tight">
+                <span className="font-bold text-primary text-sm md:text-lg">Innovized</span>
+                <span className="text-xs md:text-sm text-muted-foreground">Services</span>
+              </div>
+            </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex gap-6 lg:gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-xs lg:text-sm font-medium text-foreground/70 hover:text-primary transition-colors duration-300"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex gap-2 lg:gap-3">
-            <Button
-              className="border-2 border-primary text-primary hover:bg-primary/10 bg-white/50 backdrop-blur-sm rounded-full px-4 lg:px-6 text-xs lg:text-sm transition-all duration-500 ease-out"
-            >
-              Get Quote
-            </Button>
-            <Button className="bg-gradient-to-r from-primary to-accent text-white rounded-full px-4 lg:px-6 text-xs lg:text-sm hover:shadow-xl hover:shadow-primary/40 transition-all duration-500 ease-out">
-              Start Project
-            </Button>
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8">
+            <button onClick={() => scrollToSection('services')} className="relative text-foreground hover:text-primary transition-colors text-sm font-medium group">
+              Services
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </button>
+            <button onClick={() => scrollToSection('process')} className="relative text-foreground hover:text-primary transition-colors text-sm font-medium group">
+              How We Work
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </button>
+            <button onClick={() => scrollToSection('about')} className="relative text-foreground hover:text-primary transition-colors text-sm font-medium group">
+              About
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300"></span>
+            </button>
+            <button onClick={() => scrollToSection('contact')} className="px-6 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium hover:shadow-2xl transition-all hover:scale-105 active:scale-95">
+              Get Started
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors flex-shrink-0"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          <button 
+            onClick={() => setIsOpen(!isOpen)}
+            className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors"
           >
-            {isMenuOpen ? (
-              <X size={20} className="text-foreground" />
-            ) : (
-              <Menu size={20} className="text-foreground" />
-            )}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden pb-3 sm:pb-4 space-y-1 border-t border-border">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="block px-4 py-2 text-xs sm:text-sm font-medium text-foreground/70 hover:text-primary hover:bg-muted rounded-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
-            <div className="px-4 pt-2 space-y-2">
-              <Button
-                className="w-full border-2 border-primary text-primary hover:bg-primary/10 bg-white/50 backdrop-blur-sm text-xs sm:text-sm"
-              >
-                Get Quote
-              </Button>
-              <Button className="w-full bg-gradient-to-r from-primary to-accent text-white text-xs sm:text-sm hover:shadow-lg hover:shadow-primary/40">
-                Start Project
-              </Button>
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div className="md:hidden pb-4 border-t border-border">
+            <div className="flex flex-col gap-4 pt-4">
+              <button onClick={() => scrollToSection('services')} className="text-foreground hover:text-primary transition-colors text-left font-medium">
+                Services
+              </button>
+              <button onClick={() => scrollToSection('process')} className="text-foreground hover:text-primary transition-colors text-left font-medium">
+                How We Work
+              </button>
+              <button onClick={() => scrollToSection('about')} className="text-foreground hover:text-primary transition-colors text-left font-medium">
+                About
+              </button>
+              <button onClick={() => scrollToSection('contact')} className="w-full px-4 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium hover:shadow-lg transition-all">
+                Get Started
+              </button>
             </div>
           </div>
         )}
-      </div>
+      </nav>
     </header>
-  );
+  )
 }

@@ -1,142 +1,99 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { Globe, TrendingUp, Shield, Cog } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Globe, TrendingUp, Palette, Code, Headphones, Zap } from 'lucide-react'
 
-const services = [
-  {
-    id: 1,
-    title: 'Website Development & Maintenance',
-    description: 'Custom, responsive websites built with cutting-edge technology. Ongoing support and updates to keep your site running smoothly.',
-    icon: Globe,
-    features: ['Responsive Design', 'SEO Optimization', 'Fast Loading', 'Security Updates'],
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    id: 2,
-    title: 'Google Ads & Local SEO',
-    description: 'Strategic digital marketing campaigns designed to drive qualified leads and boost your online visibility.',
-    icon: TrendingUp,
-    features: ['PPC Campaigns', 'Keyword Research', 'Local Listings', 'Analytics Tracking'],
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    id: 3,
-    title: 'IT Support & AMC',
-    description: 'Comprehensive IT support and Annual Maintenance Contracts for seamless business operations and minimal downtime.',
-    icon: Shield,
-    features: ['24/7 Support', 'Remote Assistance', 'On-Site Support', 'Security Monitoring'],
-    color: 'from-green-500 to-emerald-500',
-  },
-  {
-    id: 4,
-    title: 'ERP & Billing Software',
-    description: 'Custom ERP and billing solutions tailored for SMEs. Streamline operations and improve efficiency.',
-    icon: Cog,
-    features: ['Inventory Management', 'Billing System', 'Reports & Analytics', 'Cloud Integration'],
-    color: 'from-orange-500 to-red-500',
-  },
-];
-
-export default function Services() {
-  const [hoveredService, setHoveredService] = useState<number | null>(null);
+export function Services() {
+  const services = [
+    {
+      icon: Globe,
+      title: 'Website Development',
+      description: 'Professional, fast-loading websites designed to convert visitors into customers.',
+      color: 'from-primary to-primary/60',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Digital Marketing',
+      description: 'SEO, Google Ads, and Social Media strategies to boost your online visibility.',
+      color: 'from-secondary to-secondary/60',
+    },
+    {
+      icon: Palette,
+      title: 'Branding & Creatives',
+      description: 'Stunning brand identity and creative assets that make you stand out.',
+      color: 'from-accent to-accent/60',
+    },
+    {
+      icon: Code,
+      title: 'ERP/Software Solutions',
+      description: 'Custom software and ERP systems to streamline your business operations.',
+      color: 'from-primary to-secondary',
+    },
+    {
+      icon: Headphones,
+      title: 'IT Support & AMC',
+      description: 'Reliable 24/7 IT support and Annual Maintenance Contracts for peace of mind.',
+      color: 'from-blue-500 to-blue-600',
+    },
+    {
+      icon: Zap,
+      title: 'Performance Optimization',
+      description: 'Speed up your website and applications for better user experience and conversions.',
+      color: 'from-amber-500 to-amber-600',
+    },
+  ]
 
   return (
-    <section id="services" className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section id="services" className="py-12 md:py-20 bg-white relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-accent/30 bg-accent/5 mb-4 sm:mb-6 text-xs sm:text-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-            <span className="font-medium text-accent">What We Offer</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4 text-balance gradient-text px-2 sm:px-0">
-            Comprehensive Digital Services
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 text-balance">
+            Our <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Services</span>
           </h2>
-          <p className="text-sm sm:text-lg text-foreground/70 max-w-2xl mx-auto text-balance px-2 sm:px-0">
-            End-to-end solutions designed to transform your business and accelerate growth
+          <p className="text-sm md:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Comprehensive digital solutions to help your business succeed online
           </p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-6">
-          {services.map((service) => {
-            const Icon = service.icon;
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {services.map((service, index) => {
+            const Icon = service.icon
             return (
               <div
-                key={service.id}
-                className="relative group h-full"
-                onMouseEnter={() => setHoveredService(service.id)}
-                onMouseLeave={() => setHoveredService(null)}
+                key={index}
+                className="group p-4 md:p-6 bg-gradient-to-br from-white to-primary/5 border border-border rounded-xl hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden"
               >
-                {/* Card Background with glass effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/80 to-white/40 rounded-3xl border border-white/40 backdrop-blur-sm transition-all duration-500 group-hover:border-primary/60 group-hover:shadow-2xl group-hover:shadow-primary/20" />
-
-                {/* Gradient Overlay on Hover */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 rounded-3xl group-hover:opacity-10 transition-opacity duration-500`}
-                />
-
-                {/* Content */}
-                <div className="relative p-5 sm:p-8 flex flex-col h-full">
-                  {/* Icon */}
-                  <div
-                    className={`w-12 sm:w-14 h-12 sm:h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}
-                  >
-                    <Icon size={24} className="text-white" />
+                {/* Background accent */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-transparent to-secondary/0 opacity-0 group-hover:opacity-10 transition-opacity" />
+                
+                <div className="relative">
+                  {/* Icon Background */}
+                  <div className={`w-10 h-10 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300 shadow-lg`}>
+                    <Icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-2 sm:mb-3">
+                  {/* Title */}
+                  <h3 className="text-sm md:text-lg font-bold text-foreground mb-2 md:mb-3 group-hover:text-primary transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-foreground/70 mb-4 sm:mb-6 flex-grow">
+
+                  {/* Description */}
+                  <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-3 md:mb-4">
                     {service.description}
                   </p>
 
-                  {/* Features List */}
-                  <div className="space-y-1.5 sm:space-y-2 mb-4 sm:mb-6">
-                    {service.features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-2 text-xs sm:text-sm text-foreground/60 group-hover:text-foreground/80 transition-colors"
-                      >
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                        <span className="line-clamp-1">{feature}</span>
-                      </div>
-                    ))}
+                  {/* Learn More Link */}
+                  <div className="flex items-center gap-2 text-primary font-semibold text-xs md:text-sm opacity-70 group-hover:opacity-100 transition-all group-hover:translate-x-1">
+                    <span>Learn more</span>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
                   </div>
-
-                  {/* CTA Button */}
-                  <Button
-                    className="w-full bg-gradient-to-r from-primary to-accent text-white group-hover:shadow-xl group-hover:shadow-primary/40 rounded-full hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 transition-all duration-500 ease-out"
-                    onClick={() => alert(`Learn more about ${service.title}`)}
-                  >
-                    Learn More
-                  </Button>
                 </div>
               </div>
-            );
+            )
           })}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-12 sm:mt-20 text-center p-6 sm:p-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary/5 to-accent/5 mx-2 sm:mx-0">
-          <p className="text-lg sm:text-xl font-semibold text-foreground mb-1 sm:mb-2">
-            Ready to transform your business?
-          </p>
-          <p className="text-sm sm:text-lg text-foreground/70 mb-6 sm:mb-8">
-            Let's discuss how we can help you achieve your digital goals.
-          </p>
-          <Button
-            size="lg"
-            className="w-full sm:w-auto bg-gradient-to-r from-primary to-accent hover:shadow-2xl hover:shadow-primary/40 text-white rounded-full px-6 sm:px-10 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-2 transition-all duration-500 ease-out text-sm sm:text-base"
-          >
-            Start Your Journey Today
-          </Button>
         </div>
       </div>
     </section>
-  );
+  )
 }
